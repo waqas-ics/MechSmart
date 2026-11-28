@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -18,6 +18,8 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
+  const menuButtonRef = useRef(null);
+  const menuRef = useRef(null);
   const menuId = useId();
 
   if (prevPathname !== pathname) {
@@ -33,9 +35,27 @@ export default function Header() {
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key === "Tab" && menuRef.current) {
+        const focusables = menuRef.current.querySelectorAll(
+          "a[href], button",
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
+    menuRef.current?.querySelector("a")?.focus();
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
 
@@ -93,6 +113,7 @@ export default function Header() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-white lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
           aria-controls={menuId}
@@ -105,7 +126,11 @@ export default function Header() {
       </div>
 
       {open ? (
-        <div id={menuId} className="border-t border-white/10 bg-navy lg:hidden">
+        <div
+          id={menuId}
+          ref={menuRef}
+          className="border-t border-white/10 bg-navy lg:hidden"
+        >
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Mobile">
             {navLinks.map((item) => {
               const active = isActivePath(pathname, item.href);

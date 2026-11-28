@@ -7,7 +7,7 @@ export default function Industries() {
     <section className="bg-surface" aria-labelledby="industries-heading">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="max-w-2xl">
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
             {industries.subheading}
           </p>
           <h2
@@ -37,7 +37,7 @@ export default function Industries() {
         <div className="mt-12">
           <Link
             href={industries.cta.href}
-            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
           >
             {industries.cta.label}
             <ArrowRight className="size-4" aria-hidden="true" />

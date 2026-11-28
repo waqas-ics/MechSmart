@@ -42,7 +42,7 @@ export default function ServiceDetails() {
                     {service.title}
                   </h2>
                   {service.tagline ? (
-                    <p className="mt-2 font-heading text-base font-semibold text-orange">
+                    <p className="mt-2 font-heading text-base font-semibold text-accent-text">
                       {service.tagline}
                     </p>
                   ) : null}
@@ -51,7 +51,7 @@ export default function ServiceDetails() {
                   </p>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-navy transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+                    className="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
                   >
                     Full service details
                     <ArrowRight className="size-4" aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function ServiceDetails() {
         <div className="mt-16 flex justify-center">
           <Link
             href="#service-index-heading"
-            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to overview

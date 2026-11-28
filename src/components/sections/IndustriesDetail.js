@@ -35,7 +35,7 @@ export default function IndustriesDetail() {
         <div className="mt-12">
           <Link
             href={industries.cta.href}
-            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
           >
             {industries.cta.label}
             <ArrowRight className="size-4" aria-hidden="true" />

@@ -44,7 +44,7 @@ export default function ServiceIndex() {
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70">
                     {service.excerpt}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-orange">
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-accent-text">
                     View details
                     <ArrowRight
                       className="size-4 transition-transform group-hover:translate-x-1"

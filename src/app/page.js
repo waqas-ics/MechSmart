@@ -8,7 +8,6 @@ import Projects from "@/components/sections/Projects";
 import Industries from "@/components/sections/Industries";
 import ClientSectors from "@/components/sections/ClientSectors";
 import QuoteCta from "@/components/sections/QuoteCta";
-import Newsletter from "@/components/sections/Newsletter";
 
 export const metadata = {
   title: "Turnkey Industrial Plant Manufacturer in Pakistan | MechSmart",
@@ -29,7 +28,6 @@ export default function Home() {
       <Industries />
       <ClientSectors />
       <QuoteCta />
-      <Newsletter />
     </>
   );
 }

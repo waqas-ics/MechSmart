@@ -14,9 +14,13 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "About Us" },
+        ]}
         eyebrow="About Us"
         title="An Engineering & Technology Group Built on Delivery"
-        intro="MechSmart Engineering (Pvt.) Limited is an industrial EPC and turnkey engineering company headquartered in Lahore, Pakistan — taking single-point responsibility for the entire project lifecycle, from first drawing to first product."
+        intro="An industrial EPC and turnkey engineering company headquartered in Lahore — delivering complete plants, systems, and services across Pakistan, the Middle East, Bangladesh, and Africa."
         image="/images/company/about-engineering.jpg"
       />
       <AboutIntro />

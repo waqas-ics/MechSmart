@@ -230,7 +230,7 @@ export default function ContactForm({ defaultService = "" }) {
           happens, email us directly at{" "}
           <a
             href={`mailto:${contact.emails[1]}`}
-            className="text-orange underline underline-offset-2"
+            className="text-accent-text underline underline-offset-2"
           >
             {contact.emails[1]}
           </a>

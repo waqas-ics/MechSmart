@@ -18,7 +18,7 @@ export default function AboutExperience() {
         </div>
 
         <div className="order-1 lg:order-2">
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
             Track Record
           </p>
           <h2

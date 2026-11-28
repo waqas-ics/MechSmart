@@ -6,7 +6,7 @@ export default function Process() {
     <section className="bg-white" aria-labelledby="process-heading">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="max-w-2xl">
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
             {process.subheading}
           </p>
           <h2
@@ -37,7 +37,7 @@ export default function Process() {
           {process.supportText}{" "}
           <a
             href={contact.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            className="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
           >
             <Phone className="size-4" aria-hidden="true" />
             {contact.phone}

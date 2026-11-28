@@ -199,7 +199,7 @@ export const services = [
   {
     id: "electrical-automation",
     slug: "electrical-automation-services",
-    image: "/images/company/about-engineering.jpg",
+    image: "/images/company/control-room.jpg",
     icon: "Zap",
     title: "Electrical & Automation Services",
     excerpt:
@@ -217,7 +217,7 @@ export const services = [
   {
     id: "parts-supply",
     slug: "technical-parts-supply",
-    image: "/images/company/hero-industrial.jpg",
+    image: "/images/company/pipe-stack.jpg",
     icon: "Package",
     title: "Technical Parts Supply",
     excerpt:
@@ -261,7 +261,7 @@ export const projects = {
     {
       title: "DOP/DOTP Plasticizer Plant",
       slug: "dop-dotp-plasticizer-plant",
-      image: "/images/company/hero-industrial.jpg",
+      image: "/images/company/industrial-pipes.jpg",
       client: "PAChem Global",
       scope: "Full turnkey — process design to production startup",
       summary:
@@ -315,7 +315,7 @@ export const projects = {
     {
       title: "Chocolate Line Installation",
       slug: "chocolate-line-installation",
-      image: "/images/company/services-hero.jpg",
+      image: "/images/company/pipe-stack.jpg",
       client: "English Biscuit Manufacturers (EBM), Hattar",
       scope: "Line installation & plant integration",
       summary:

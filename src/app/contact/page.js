@@ -19,6 +19,10 @@ export default function ContactPage({ searchParams }) {
   return (
     <>
       <PageHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Contact Us" },
+        ]}
         eyebrow="Contact Us"
         title={contactPage.heading}
         intro={contactPage.intro}

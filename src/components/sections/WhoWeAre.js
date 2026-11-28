@@ -7,7 +7,7 @@ export default function WhoWeAre() {
     <section className="bg-surface" aria-labelledby="who-we-are-heading">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-28">
         <div>
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
             {whoWeAre.subheading}
           </p>
           <h2

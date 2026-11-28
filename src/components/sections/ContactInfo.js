@@ -13,7 +13,7 @@ export default function ContactInfo() {
       </p>
       <dl className="mt-8 space-y-4">
         <div className="rounded-sm border border-navy/10 bg-surface p-5">
-          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
             <MapPin className="size-4" aria-hidden="true" />
             {contact.headOffice.label}
           </dt>
@@ -22,7 +22,7 @@ export default function ContactInfo() {
           </dd>
         </div>
         <div className="rounded-sm border border-navy/10 bg-surface p-5">
-          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
             <MapPin className="size-4" aria-hidden="true" />
             {contact.fabricationFacility.label}
           </dt>
@@ -31,21 +31,21 @@ export default function ContactInfo() {
           </dd>
         </div>
         <div className="rounded-sm border border-navy/10 bg-surface p-5">
-          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
             <Phone className="size-4" aria-hidden="true" />
             Phone / WhatsApp
           </dt>
           <dd className="mt-3">
             <a
               href={contact.phoneHref}
-              className="text-sm font-medium text-navy hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+              className="text-sm font-medium text-navy hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
             >
               {contact.phone}
             </a>
           </dd>
         </div>
         <div className="rounded-sm border border-navy/10 bg-surface p-5">
-          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
             <Mail className="size-4" aria-hidden="true" />
             Email
           </dt>
@@ -54,7 +54,7 @@ export default function ContactInfo() {
               <a
                 key={email}
                 href={`mailto:${email}`}
-                className="block text-sm font-medium text-navy hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+                className="block text-sm font-medium text-navy hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
               >
                 {email}
               </a>
@@ -62,7 +62,7 @@ export default function ContactInfo() {
           </dd>
         </div>
         <div className="rounded-sm border border-navy/10 bg-surface p-5">
-          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+          <dt className="flex items-center gap-2 font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
             <Clock className="size-4" aria-hidden="true" />
             Business Hours
           </dt>

@@ -12,10 +12,14 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Industries" },
+        ]}
         eyebrow="Industries We Serve"
         title="Process Industries, Deeply Understood"
-        intro="Every industry has its own process logic, hygiene standards, and failure modes. We've worked deep inside these sectors — as the engineers responsible for keeping their plants running."
-        image="/images/company/who-we-are-factory.jpg"
+        intro="Food, dairy, chemicals, pharmaceuticals, FMCG, and energy — the sectors where MechSmart's engineers have kept plants running for years."
+        image="/images/company/industrial-pipes.jpg"
       />
       <IndustriesDetail />
       <QuoteCta />

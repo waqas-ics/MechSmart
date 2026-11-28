@@ -13,7 +13,7 @@ export default function ProjectDetail({ project }) {
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
           <div>
-            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
               {project.scope}
             </p>
             <p className="mt-6 flex items-center gap-2 text-base font-medium text-navy">
@@ -34,7 +34,7 @@ export default function ProjectDetail({ project }) {
             className="h-fit rounded-sm border border-navy/10 bg-surface p-6 sm:p-8"
             aria-label="Project information"
           >
-            <h2 className="font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+            <h2 className="font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
               Project Information
             </h2>
             <dl className="mt-5 space-y-5">
@@ -79,14 +79,14 @@ export default function ProjectDetail({ project }) {
                   href={`/projects/${item.slug}`}
                   className="group flex h-full flex-col rounded-sm border border-navy/10 bg-white p-5 transition-colors hover:border-orange/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                 >
-                  <p className="font-heading text-xs font-semibold tracking-wider text-orange uppercase">
+                  <p className="font-heading text-xs font-semibold tracking-wider text-accent-text uppercase">
                     {item.scope}
                   </p>
                   <span className="mt-2 font-heading text-sm leading-snug font-semibold text-navy">
                     {item.title}
                   </span>
                   <span className="mt-1 text-xs text-navy/60">{item.client}</span>
-                  <span className="mt-3 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-orange">
+                  <span className="mt-3 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-accent-text">
                     View project
                     <ArrowRight
                       className="size-3.5 transition-transform group-hover:translate-x-1"

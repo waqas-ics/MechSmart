@@ -28,8 +28,8 @@ export default function AboutIntro() {
           />
           <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
             <Image
-              src="/images/company/about-engineering.jpg"
-              alt="Engineers reviewing plant design documents"
+              src="/images/company/industrial-pipes.jpg"
+              alt="Industrial process piping and plant equipment"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"

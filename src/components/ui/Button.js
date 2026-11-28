@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const variants = {
   primary:
-    "bg-orange text-white hover:bg-[#d67b28] focus-visible:outline-orange",
+    "bg-accent-strong text-white hover:bg-accent-text focus-visible:outline-orange",
   secondary:
     "border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-navy",
   outline:

@@ -4,7 +4,7 @@ import { CircleCheck } from "lucide-react";
 export default function ScopeCard({ heading, items, note }) {
   return (
     <div className="rounded-sm border border-navy/10 bg-white p-6 sm:p-8">
-      <h3 className="font-heading text-sm font-semibold tracking-wider text-orange uppercase">
+      <h3 className="font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
         {heading}
       </h3>
       <ul className="mt-4 space-y-3">

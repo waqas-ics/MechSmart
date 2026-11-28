@@ -5,7 +5,7 @@ export default function ClientSectors() {
     <section className="bg-white" aria-labelledby="clients-heading">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
             {clientSectors.subheading}
           </p>
           <h2

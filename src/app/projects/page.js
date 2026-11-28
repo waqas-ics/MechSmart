@@ -12,9 +12,13 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Projects" },
+        ]}
         eyebrow="Our Track Record"
         title="Projects That Prove Our Capability"
-        intro="Selected projects delivered by MechSmart's engineering team — from greenfield turnkey plants to reliability upgrades on operating facilities."
+        intro="From greenfield turnkey plants to reliability upgrades on operating facilities — explore the work delivered by MechSmart's engineering team."
         image="/images/company/hero-industrial.jpg"
       />
       <ProjectsGrid />

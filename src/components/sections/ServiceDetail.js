@@ -34,7 +34,7 @@ export default function ServiceDetail({ service }) {
               <Icon className="size-6" aria-hidden="true" />
             </span>
             {service.tagline ? (
-              <p className="mt-6 font-heading text-lg font-semibold text-orange">
+              <p className="mt-6 font-heading text-lg font-semibold text-accent-text">
                 {service.tagline}
               </p>
             ) : null}
@@ -85,7 +85,7 @@ export default function ServiceDetail({ service }) {
                       {item.title}
                     </span>
                     <ArrowRight
-                      className="size-4 shrink-0 text-navy/40 transition-transform group-hover:translate-x-1 group-hover:text-orange"
+                      className="size-4 shrink-0 text-navy/40 transition-transform group-hover:translate-x-1 group-hover:text-accent-text"
                       aria-hidden="true"
                     />
                   </Link>

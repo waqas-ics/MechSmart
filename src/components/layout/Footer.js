@@ -61,8 +61,8 @@ export default function Footer() {
           <h2 className="font-heading text-sm font-semibold tracking-wider text-orange uppercase">
             Contact
           </h2>
-          <ul className="mt-4 space-y-4 text-sm text-white/75">
-            <li className="flex gap-3">
+          <ul className="mt-4 divide-y divide-white/10 text-sm text-white/75">
+            <li className="flex gap-3 py-3 first:pt-0">
               <MapPin className="mt-0.5 size-4 shrink-0 text-orange" aria-hidden="true" />
               <div>
                 <p className="font-heading font-medium text-white">
@@ -71,7 +71,7 @@ export default function Footer() {
                 <p className="mt-1 leading-relaxed">{contact.headOffice.address}</p>
               </div>
             </li>
-            <li className="flex gap-3">
+            <li className="flex gap-3 py-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-orange" aria-hidden="true" />
               <div>
                 <p className="font-heading font-medium text-white">
@@ -82,7 +82,7 @@ export default function Footer() {
                 </p>
               </div>
             </li>
-            <li className="flex gap-3">
+            <li className="flex gap-3 py-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-orange" aria-hidden="true" />
               <div>
                 <a
@@ -94,7 +94,7 @@ export default function Footer() {
                 <p className="mt-1 text-white/55">Phone / WhatsApp</p>
               </div>
             </li>
-            <li className="flex gap-3">
+            <li className="flex gap-3 py-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-orange" aria-hidden="true" />
               <div className="space-y-1">
                 {contact.emails.map((email) => (
@@ -108,7 +108,7 @@ export default function Footer() {
                 ))}
               </div>
             </li>
-            <li className="text-white/55">
+            <li className="py-3 text-white/55">
               <span className="font-heading font-medium text-white">Business Hours</span>
               <p className="mt-1">{contact.hours}</p>
             </li>

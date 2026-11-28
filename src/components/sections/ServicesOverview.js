@@ -25,7 +25,7 @@ export default function ServicesOverview() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
               What We Do
             </p>
             <h2
@@ -37,7 +37,7 @@ export default function ServicesOverview() {
           </div>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
           >
             View all services
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -62,7 +62,7 @@ export default function ServicesOverview() {
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70">
                     {service.excerpt}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-orange">
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-accent-text">
                     Learn more
                     <ArrowRight
                       className="size-4 transition-transform group-hover:translate-x-1"

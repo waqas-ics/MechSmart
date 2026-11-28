@@ -12,6 +12,8 @@
 @theme inline {
   --color-navy: var(--navy);
   --color-orange: var(--orange);
+  --color-accent-text: #b96f22;
+  --color-accent-strong: #d67b28;
   --color-white: var(--white);
   --color-surface: var(--surface);
   --color-background: var(--background);
@@ -58,4 +60,18 @@ h6 {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

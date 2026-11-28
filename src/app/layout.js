@@ -27,6 +27,12 @@ export const metadata = {
     siteName: "MechSmart Engineering",
     type: "website",
     locale: "en_US",
+    title: "MechSmart Engineering — Turnkey Industrial Plants",
+    description:
+      "EPC & turnkey process plants for food, dairy, chemical & plasticizer industries. Design, fabrication, installation & commissioning.",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 

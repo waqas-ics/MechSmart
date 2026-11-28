@@ -7,7 +7,7 @@ export default function AboutPrinciples() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="rounded-sm border border-navy/10 bg-surface p-8">
-            <h2 className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+            <h2 className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
               {about.mission.heading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-navy/80">
@@ -15,7 +15,7 @@ export default function AboutPrinciples() {
             </p>
           </div>
           <div className="rounded-sm border border-navy/10 bg-surface p-8">
-            <h2 className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+            <h2 className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
               {about.vision.heading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-navy/80">
