@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { contact, contactPage, services } from "@/data/site";
 
@@ -22,26 +23,37 @@ const serviceOptions = [
   { value: "Other / Not Sure", label: "Other / Not Sure" },
 ];
 
-const inputClass =
-  "mt-1.5 block w-full rounded-sm border border-navy/20 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/40 focus:border-orange focus:outline-2 focus:outline-orange/60";
+const inputBaseClass =
+  "mt-1.5 block w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-charcoal-deep placeholder:text-charcoal/45 transition-[border-color,box-shadow,background-color] duration-200 focus:outline-none";
+
+function getInputClass(hasError) {
+  return `${inputBaseClass} ${
+    hasError
+      ? "border-red focus:border-red-dark focus:ring-2 focus:ring-red/20"
+      : "border-neutral hover:border-charcoal/40 focus:border-gold focus:ring-2 focus:ring-gold/30"
+  }`;
+}
 
 function Field({ label, name, error, required, children }) {
   return (
     <div>
       <label
         htmlFor={name}
-        className="font-heading text-sm font-semibold text-navy"
+        className="font-heading text-sm font-semibold text-charcoal-deep"
       >
         {label}
         {required ? (
-          <span className="ml-0.5 text-orange" aria-hidden="true">
+          <span className="ml-0.5 text-red" aria-hidden="true">
             *
           </span>
         ) : null}
       </label>
       {children}
       {error ? (
-        <p id={`${name}-error`} className="mt-1.5 text-xs font-medium text-red-700">
+        <p
+          id={`${name}-error`}
+          className="ms-feedback-in mt-1.5 text-xs font-medium text-red"
+        >
           {error}
         </p>
       ) : null}
@@ -105,12 +117,12 @@ export default function ContactForm({ defaultService = "" }) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-sm border border-navy/10 bg-white p-6 sm:p-8"
+      className="rounded-sm border border-neutral bg-white p-6 sm:p-8"
       aria-labelledby="contact-form-heading"
     >
       <h2
         id="contact-form-heading"
-        className="font-heading text-xl font-bold tracking-tight text-navy"
+        className="font-heading text-xl font-bold tracking-tight text-charcoal-deep"
       >
         {contactPage.formHeading}
       </h2>
@@ -126,7 +138,7 @@ export default function ContactForm({ defaultService = "" }) {
             onChange={(e) => update("name", e.target.value)}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className={inputClass}
+            className={getInputClass(Boolean(errors.name))}
           />
         </Field>
 
@@ -138,7 +150,7 @@ export default function ContactForm({ defaultService = "" }) {
             autoComplete="organization"
             value={values.company}
             onChange={(e) => update("company", e.target.value)}
-            className={inputClass}
+            className={getInputClass(false)}
           />
         </Field>
 
@@ -152,7 +164,7 @@ export default function ContactForm({ defaultService = "" }) {
             onChange={(e) => update("email", e.target.value)}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className={inputClass}
+            className={getInputClass(Boolean(errors.email))}
           />
         </Field>
 
@@ -164,7 +176,7 @@ export default function ContactForm({ defaultService = "" }) {
             autoComplete="tel"
             value={values.phone}
             onChange={(e) => update("phone", e.target.value)}
-            className={inputClass}
+            className={getInputClass(false)}
           />
         </Field>
 
@@ -176,7 +188,7 @@ export default function ContactForm({ defaultService = "" }) {
             autoComplete="country-name"
             value={values.country}
             onChange={(e) => update("country", e.target.value)}
-            className={inputClass}
+            className={getInputClass(false)}
           />
         </Field>
 
@@ -186,7 +198,7 @@ export default function ContactForm({ defaultService = "" }) {
             name="service"
             value={values.service}
             onChange={(e) => update("service", e.target.value)}
-            className={inputClass}
+            className={getInputClass(false)}
           >
             {serviceOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -211,7 +223,7 @@ export default function ContactForm({ defaultService = "" }) {
               onChange={(e) => update("message", e.target.value)}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "message-error" : undefined}
-              className={`${inputClass} resize-y`}
+              className={`${getInputClass(Boolean(errors.message))} resize-y`}
             />
           </Field>
         </div>
@@ -221,21 +233,27 @@ export default function ContactForm({ defaultService = "" }) {
         {contactPage.submitLabel}
       </Button>
 
-      <p className="mt-4 text-xs leading-relaxed text-navy/55">
+      <p className="mt-4 text-xs leading-relaxed text-charcoal/60">
         {contactPage.fallbackNote}
       </p>
       {submitted ? (
-        <p role="status" className="mt-3 text-sm font-medium text-navy">
-          Opening your email client with the inquiry pre-filled. If nothing
-          happens, email us directly at{" "}
-          <a
-            href={`mailto:${contact.emails[1]}`}
-            className="text-accent-text underline underline-offset-2"
-          >
-            {contact.emails[1]}
-          </a>
-          .
-        </p>
+        <div
+          role="status"
+          className="ms-feedback-in mt-4 flex items-start gap-2.5 rounded-sm border-l-2 border-gold bg-surface px-4 py-3 text-sm font-medium text-charcoal-deep"
+        >
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold-text" aria-hidden="true" />
+          <p>
+            Opening your email client with the inquiry pre-filled. If nothing
+            happens, email us directly at{" "}
+            <a
+              href={`mailto:${contact.emails[1]}`}
+              className="text-gold-text underline underline-offset-2"
+            >
+              {contact.emails[1]}
+            </a>
+            .
+          </p>
+        </div>
       ) : null}
     </form>
   );

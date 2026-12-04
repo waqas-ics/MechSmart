@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Reveal from "@/components/motion/Reveal";
 import { projects } from "@/data/site";
 
 export default function Projects() {
   return (
-    <section className="bg-navy text-white" aria-labelledby="projects-heading">
+    <section className="bg-charcoal text-white" aria-labelledby="projects-heading">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-orange uppercase">
+        <Reveal className="max-w-2xl">
+          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-gold uppercase">
             {projects.subheading}
           </p>
           <h2
@@ -16,17 +17,17 @@ export default function Projects() {
           >
             {projects.heading}
           </h2>
-          <p className="mt-4 text-base text-white/70">{projects.intro}</p>
-        </div>
+          <p className="mt-4 text-base text-white/75">{projects.intro}</p>
+        </Reveal>
 
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.items.map((project) => (
-            <li key={project.slug}>
+          {projects.items.map((project, index) => (
+            <Reveal as="li" key={project.slug} delay={(index % 3) * 75}>
               <Link
                 href={`/projects/${project.slug}`}
-                className="group flex h-full flex-col rounded-sm border border-white/10 bg-white/5 p-6 transition-colors hover:border-orange/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                className="ms-card-dark group flex h-full flex-col rounded-sm border border-white/10 bg-white/[0.04] p-6 hover:border-gold/55 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
-                <p className="font-heading text-xs font-semibold tracking-wider text-orange uppercase">
+                <p className="font-heading text-xs font-semibold tracking-wider text-gold uppercase">
                   {project.scope}
                 </p>
                 <h3 className="mt-2 font-heading text-lg leading-snug font-semibold">
@@ -35,18 +36,18 @@ export default function Projects() {
                 <p className="mt-1 text-sm font-medium text-white/80">
                   {project.client}
                 </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">
                   {project.summary}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-orange">
+                <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-gold">
                   View case study
                   <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-1"
+                    className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

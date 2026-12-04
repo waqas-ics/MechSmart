@@ -2,12 +2,12 @@ import Link from "next/link";
 
 const variants = {
   primary:
-    "bg-accent-strong text-white hover:bg-accent-text focus-visible:outline-orange",
+    "bg-gold text-charcoal-deep hover:bg-gold-hover focus-visible:outline-gold",
   secondary:
-    "border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-navy",
+    "border border-charcoal/25 bg-transparent text-charcoal-deep hover:border-charcoal hover:bg-charcoal hover:text-white focus-visible:outline-charcoal",
   outline:
-    "border border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-navy focus-visible:outline-white",
-  dark: "bg-navy text-white hover:bg-navy/90 focus-visible:outline-navy",
+    "border border-white/45 bg-transparent text-white hover:border-gold hover:bg-gold hover:text-charcoal-deep focus-visible:outline-gold",
+  dark: "bg-charcoal text-white hover:bg-charcoal-deep focus-visible:outline-charcoal",
 };
 
 const sizes = {
@@ -31,7 +31,8 @@ export default function Button({
 }) {
   const classes = [
     "inline-flex items-center justify-center gap-2 rounded-sm font-heading font-semibold tracking-wide",
-    "transition-colors duration-200",
+    "transition-[color,background-color,border-color,transform,box-shadow] duration-200 ease-out",
+    "hover:-translate-y-0.5 active:translate-y-0",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
     "disabled:pointer-events-none disabled:opacity-50",
     variants[variant] ?? variants.primary,

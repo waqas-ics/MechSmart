@@ -1,19 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #10243a;
-  --orange: #e88a32;
+  --gold: #e9b600;
+  --gold-hover: #d4a400;
+  --gold-text: #8c6600;
+  --red: #b5121b;
+  --red-dark: #940e15;
+  --charcoal: #303030;
+  --charcoal-deep: #242424;
+  --neutral: #d9d9d9;
   --white: #ffffff;
-  --surface: #f5f7fa;
+  --surface: #f5f5f5;
   --background: var(--white);
-  --foreground: var(--navy);
+  --foreground: var(--charcoal-deep);
+  --ease-engineering: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-navy: var(--navy);
-  --color-orange: var(--orange);
-  --color-accent-text: #b96f22;
-  --color-accent-strong: #d67b28;
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-text: var(--gold-text);
+  --color-red: var(--red);
+  --color-red-dark: var(--red-dark);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-deep: var(--charcoal-deep);
+  --color-neutral: var(--neutral);
   --color-white: var(--white);
   --color-surface: var(--surface);
   --color-background: var(--background);
@@ -43,8 +54,8 @@ h6 {
 }
 
 ::selection {
-  background: var(--orange);
-  color: var(--white);
+  background: var(--gold);
+  color: var(--charcoal-deep);
 }
 
 .skip-link {
@@ -52,14 +63,191 @@ h6 {
   left: 1rem;
   top: -100%;
   z-index: 60;
-  background: var(--white);
-  color: var(--navy);
+  background: var(--charcoal-deep);
+  color: var(--white);
   padding: 0.5rem 1rem;
   font-weight: 600;
 }
 
 .skip-link:focus {
   top: 1rem;
+}
+
+/* --- MechSmart Motion Primitives --- */
+
+@keyframes ms-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ms-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-hero-image-settle {
+  from {
+    opacity: 0.72;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ms-mobile-drawer {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ms-feedback-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ms-hero-animate {
+  animation: ms-fade-up 520ms var(--ease-engineering) both;
+  animation-delay: var(--ms-delay, 0ms);
+}
+
+.ms-hero-fade {
+  animation: ms-fade-in 480ms var(--ease-engineering) both;
+  animation-delay: var(--ms-delay, 0ms);
+}
+
+.ms-hero-image {
+  animation: ms-hero-image-settle 900ms var(--ease-engineering) both;
+}
+
+.ms-mobile-drawer {
+  animation: ms-mobile-drawer 220ms var(--ease-engineering) both;
+}
+
+.ms-feedback-in {
+  animation: ms-feedback-in 240ms var(--ease-engineering) both;
+}
+
+/* Scroll-triggered reveal transitions */
+.ms-reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: var(--ms-duration, 520ms);
+  transition-timing-function: var(--ease-engineering);
+  transition-delay: var(--ms-delay, 0ms);
+}
+
+.ms-reveal[data-variant="up"] {
+  transform: translate3d(0, 18px, 0);
+}
+
+.ms-reveal[data-variant="down"] {
+  transform: translate3d(0, -14px, 0);
+}
+
+.ms-reveal[data-variant="left"] {
+  transform: translate3d(18px, 0, 0);
+}
+
+.ms-reveal[data-variant="right"] {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.ms-reveal[data-variant="scale"] {
+  transform: scale(0.97);
+}
+
+.ms-reveal[data-variant="fade"] {
+  transform: none;
+}
+
+.ms-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle image scale settle on scroll reveal */
+.ms-image-reveal {
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 620ms var(--ease-engineering) var(--ms-delay, 0ms),
+    transform 720ms var(--ease-engineering) var(--ms-delay, 0ms);
+}
+
+.ms-image-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Architectural accent frame slide-in */
+.ms-frame-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  transition:
+    opacity 540ms var(--ease-engineering) 120ms,
+    transform 620ms var(--ease-engineering) 120ms;
+}
+
+.ms-frame-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Card surface hover polish (pointer devices only so touch stays clean) */
+.ms-card-light {
+  transition:
+    transform 220ms var(--ease-engineering),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.ms-card-dark {
+  transition:
+    transform 220ms var(--ease-engineering),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ms-card-light:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 12px 26px -12px rgba(36, 36, 36, 0.14);
+  }
+
+  .ms-card-dark:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 14px 30px -12px rgba(10, 10, 10, 0.55);
+  }
+}
+
+.ms-card-light:active,
+.ms-card-dark:active {
+  transform: translate3d(0, -1px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,5 +261,12 @@ h6 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .ms-reveal,
+  .ms-image-reveal,
+  .ms-frame-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

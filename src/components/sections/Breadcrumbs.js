@@ -22,7 +22,7 @@ export default function Breadcrumbs({ items }) {
               ) : (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                  className="transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   {item.label}
                 </Link>

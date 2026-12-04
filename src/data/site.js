@@ -67,7 +67,7 @@ export const whoWeAre = {
   subheading: "Who We Are",
   heading: "An Engineering & Technology Group for Process Industries",
   paragraphs: [
-    "MechSmart Engineering (Pvt.) Limited is a Lahore-based EPC and turnkey engineering company providing plants, systems, equipment, and services to the food, dairy, beverage, chemical, pharmaceutical, and FMCG industries.",
+    "MechSmart Engineering (Pvt.) Limited is an EPC and turnkey engineering company providing plants, systems, equipment, and services to the food, dairy, beverage, chemical, pharmaceutical, and FMCG industries.",
     "Our multidisciplinary team covers the full project lifecycle: process design, mechanical and structural engineering, stainless steel fabrication, piping, electrical and automation, installation, commissioning, and after-sales support. Whether you need a complete greenfield plant, a production line expansion, or a plant revamp that improves reliability and energy efficiency, we take single-point responsibility from first drawing to first product.",
   ],
   cta: { href: "/about", label: "About MechSmart" },

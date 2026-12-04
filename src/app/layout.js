@@ -1,6 +1,7 @@
 import { Inter, Manrope } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import RouteTransition from "@/components/motion/RouteTransition";
 import "./globals.css";
 
 const inter = Inter({
@@ -45,7 +46,7 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-full flex-col font-sans">
         <Header />
         <main id="main-content" className="flex flex-1 flex-col">
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
         <Footer />
       </body>

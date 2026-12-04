@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#10243A",
+          backgroundColor: "#303030",
         }}
       >
         <div
@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             style={{
               width: "14px",
               height: "70px",
-              backgroundColor: "#E88A32",
+              backgroundColor: "#E9B600",
             }}
           />
           <div
@@ -48,13 +48,13 @@ export default function OpengraphImage() {
           style={{
             fontSize: "34px",
             fontWeight: 600,
-            color: "#E88A32",
+            color: "#E9B600",
             letterSpacing: "6px",
             textTransform: "uppercase",
             marginBottom: "28px",
           }}
         >
-          Engineering
+          Engineering (Pvt.) Limited
         </div>
         <div
           style={{
@@ -71,7 +71,7 @@ export default function OpengraphImage() {
           style={{
             marginTop: "36px",
             fontSize: "26px",
-            color: "#9FB0C3",
+            color: "#D9D9D9",
           }}
         >
           EPC &amp; Turnkey Engineering — Food, Dairy, Chemical &amp; Plasticizer Industries

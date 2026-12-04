@@ -8,6 +8,7 @@ import {
   Wind,
   Zap,
 } from "lucide-react";
+import Reveal from "@/components/motion/Reveal";
 import { services } from "@/data/site";
 
 const icons = {
@@ -27,32 +28,32 @@ export default function ServiceIndex() {
           Our services
         </h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => {
+          {services.map((service, index) => {
             const Icon = icons[service.icon] ?? Factory;
             return (
-              <li key={service.id}>
+              <Reveal as="li" key={service.id} delay={(index % 3) * 75}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group flex h-full flex-col rounded-sm border border-navy/10 bg-surface p-6 transition-colors hover:border-orange/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                  className="ms-card-light group flex h-full flex-col rounded-sm border border-neutral bg-surface p-6 hover:border-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
-                  <span className="inline-flex size-11 items-center justify-center rounded-sm bg-navy text-orange">
+                  <span className="inline-flex size-11 items-center justify-center rounded-sm bg-charcoal text-gold transition-transform duration-200 ease-out group-hover:scale-105">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-heading text-lg font-semibold text-navy">
+                  <h3 className="mt-4 font-heading text-lg font-semibold text-charcoal-deep">
                     {service.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal/75">
                     {service.excerpt}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-accent-text">
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-gold-text">
                     View details
                     <ArrowRight
-                      className="size-4 transition-transform group-hover:translate-x-1"
+                      className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             );
           })}
         </ul>

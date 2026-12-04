@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
+import Reveal from "@/components/motion/Reveal";
 import { projects } from "@/data/site";
 import Button from "@/components/ui/Button";
 
@@ -12,15 +13,15 @@ export default function ProjectDetail({ project }) {
     <>
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
-          <div>
-            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
+          <Reveal>
+            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-gold-text uppercase">
               {project.scope}
             </p>
-            <p className="mt-6 flex items-center gap-2 text-base font-medium text-navy">
-              <Building2 className="size-5 text-orange" aria-hidden="true" />
+            <p className="mt-6 flex items-center gap-2 text-base font-medium text-charcoal-deep">
+              <Building2 className="size-5 text-gold-text" aria-hidden="true" />
               {project.client}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-navy/75 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-charcoal/80 sm:text-lg">
               {project.summary}
             </p>
             <div className="mt-8">
@@ -28,73 +29,77 @@ export default function ProjectDetail({ project }) {
                 Discuss a Similar Project
               </Button>
             </div>
-          </div>
+          </Reveal>
 
-          <aside
-            className="h-fit rounded-sm border border-navy/10 bg-surface p-6 sm:p-8"
+          <Reveal
+            as="aside"
+            delay={90}
+            className="h-fit rounded-sm border border-neutral bg-surface p-6 sm:p-8"
             aria-label="Project information"
           >
-            <h2 className="font-heading text-sm font-semibold tracking-wider text-accent-text uppercase">
+            <h2 className="font-heading text-sm font-semibold tracking-wider text-gold-text uppercase">
               Project Information
             </h2>
             <dl className="mt-5 space-y-5">
               <div>
-                <dt className="font-heading text-xs font-semibold tracking-wider text-navy/50 uppercase">
+                <dt className="font-heading text-xs font-semibold tracking-wider text-charcoal/55 uppercase">
                   Project
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-navy">
+                <dd className="mt-1 text-sm font-medium text-charcoal-deep">
                   {project.title}
                 </dd>
               </div>
               <div>
-                <dt className="font-heading text-xs font-semibold tracking-wider text-navy/50 uppercase">
+                <dt className="font-heading text-xs font-semibold tracking-wider text-charcoal/55 uppercase">
                   Client
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-navy">
+                <dd className="mt-1 text-sm font-medium text-charcoal-deep">
                   {project.client}
                 </dd>
               </div>
               <div>
-                <dt className="font-heading text-xs font-semibold tracking-wider text-navy/50 uppercase">
+                <dt className="font-heading text-xs font-semibold tracking-wider text-charcoal/55 uppercase">
                   Scope of Work
                 </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-navy/75">
+                <dd className="mt-1 text-sm leading-relaxed text-charcoal/80">
                   {project.scope}
                 </dd>
               </div>
             </dl>
-          </aside>
+          </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-navy/10 bg-surface">
+      <section className="border-t border-neutral bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-xl font-bold tracking-tight text-navy">
-            Related Projects
-          </h2>
+          <Reveal>
+            <h2 className="font-heading text-xl font-bold tracking-tight text-charcoal-deep">
+              Related Projects
+            </h2>
+          </Reveal>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-            {related.map((item) => (
-              <li key={item.slug}>
+            {related.map((item, index) => (
+              <Reveal as="li" key={item.slug} delay={index * 75}>
                 <Link
                   href={`/projects/${item.slug}`}
-                  className="group flex h-full flex-col rounded-sm border border-navy/10 bg-white p-5 transition-colors hover:border-orange/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                  className="ms-card-light group flex h-full flex-col rounded-sm border border-neutral bg-white p-5 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
-                  <p className="font-heading text-xs font-semibold tracking-wider text-accent-text uppercase">
+                  <p className="font-heading text-xs font-semibold tracking-wider text-gold-text uppercase">
                     {item.scope}
                   </p>
-                  <span className="mt-2 font-heading text-sm leading-snug font-semibold text-navy">
+                  <span className="mt-2 font-heading text-sm leading-snug font-semibold text-charcoal-deep">
                     {item.title}
                   </span>
-                  <span className="mt-1 text-xs text-navy/60">{item.client}</span>
-                  <span className="mt-3 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-accent-text">
+                  <span className="mt-1 text-xs text-charcoal/65">{item.client}</span>
+                  <span className="mt-3 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-gold-text">
                     View project
                     <ArrowRight
-                      className="size-3.5 transition-transform group-hover:translate-x-1"
+                      className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

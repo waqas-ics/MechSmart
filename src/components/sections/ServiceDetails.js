@@ -8,6 +8,7 @@ import {
   Wind,
   Zap,
 } from "lucide-react";
+import Reveal from "@/components/motion/Reveal";
 import { services } from "@/data/site";
 import ScopeCard from "@/components/sections/ScopeCard";
 
@@ -34,51 +35,57 @@ export default function ServiceDetails() {
                 id={service.id}
                 className="grid scroll-mt-24 gap-8 lg:grid-cols-2 lg:gap-16"
               >
-                <div className={even ? "" : "lg:order-2"}>
-                  <span className="inline-flex size-12 items-center justify-center rounded-sm bg-navy text-orange">
+                <Reveal className={even ? "" : "lg:order-2"}>
+                  <span className="inline-flex size-12 items-center justify-center rounded-sm bg-charcoal text-gold">
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
-                  <h2 className="mt-5 font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+                  <h2 className="mt-5 font-heading text-2xl font-bold tracking-tight text-charcoal-deep sm:text-3xl">
                     {service.title}
                   </h2>
                   {service.tagline ? (
-                    <p className="mt-2 font-heading text-base font-semibold text-accent-text">
+                    <p className="mt-2 font-heading text-base font-semibold text-gold-text">
                       {service.tagline}
                     </p>
                   ) : null}
-                  <p className="mt-4 text-base leading-relaxed text-navy/75">
+                  <p className="mt-4 text-base leading-relaxed text-charcoal/80">
                     {service.detail}
                   </p>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+                    className="group mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-charcoal-deep transition-colors duration-200 hover:text-gold-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
                     Full service details
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
-                </div>
+                </Reveal>
 
-                <div className={even ? "" : "lg:order-1"}>
+                <Reveal delay={90} className={even ? "" : "lg:order-1"}>
                   <ScopeCard
                     heading={service.scopeHeading}
                     items={service.scope}
                     note={service.note}
                   />
-                </div>
+                </Reveal>
               </article>
             );
           })}
         </div>
 
-        <div className="mt-16 flex justify-center">
+        <Reveal className="mt-16 flex justify-center">
           <Link
             href="#service-index-heading"
-            className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-navy transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            className="group inline-flex items-center gap-2 font-heading text-sm font-semibold text-charcoal-deep transition-colors duration-200 hover:text-gold-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            <ArrowLeft className="size-4" aria-hidden="true" />
+            <ArrowLeft
+              className="size-4 transition-transform duration-200 ease-out group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
             Back to overview
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
