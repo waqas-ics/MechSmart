@@ -102,6 +102,7 @@ export default function Header() {
             alt={company.legalName}
             width={915}
             height={697}
+            sizes="(min-width: 640px) 80px, 74px"
             priority
             className="h-14 w-auto object-contain sm:h-[3.75rem]"
           />

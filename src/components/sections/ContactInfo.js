@@ -21,7 +21,7 @@ export default function ContactInfo() {
             {contact.headOffice.label}
           </dt>
           <dd className="mt-3 text-sm leading-relaxed text-charcoal/80">
-            {contact.headOffice.address}
+            <address className="not-italic">{contact.headOffice.address}</address>
           </dd>
         </Reveal>
         <Reveal delay={120} className="rounded-sm border border-neutral bg-surface p-5 transition-colors duration-200 hover:border-gold">
@@ -30,7 +30,9 @@ export default function ContactInfo() {
             {contact.fabricationFacility.label}
           </dt>
           <dd className="mt-3 text-sm leading-relaxed text-charcoal/80">
-            {contact.fabricationFacility.address}
+            <address className="not-italic">
+              {contact.fabricationFacility.address}
+            </address>
           </dd>
         </Reveal>
         <Reveal delay={180} className="rounded-sm border border-neutral bg-surface p-5 transition-colors duration-200 hover:border-gold">

@@ -1,23 +1,42 @@
+import JsonLd from "@/components/seo/JsonLd";
 import PageHero from "@/components/sections/PageHero";
 import AboutIntro from "@/components/sections/AboutIntro";
 import AboutExperience from "@/components/sections/AboutExperience";
 import AboutPrinciples from "@/components/sections/AboutPrinciples";
 import QuoteCta from "@/components/sections/QuoteCta";
+import { breadcrumbJsonLd, buildMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata = {
-  title: "About MechSmart Engineering | EPC & Turnkey Experts",
-  description:
-    "Lahore-based engineering group delivering turnkey plants across Pakistan, the Middle East & Africa. Meet the team behind 40+ industrial projects.",
-};
+const aboutTitle = "About MechSmart Engineering | EPC & Turnkey Experts";
+const aboutDescription =
+  "Lahore-based EPC and turnkey engineering group delivering process plants across Pakistan, the Middle East, Bangladesh, and Africa.";
+
+export const metadata = buildMetadata({
+  absoluteTitle: aboutTitle,
+  description: aboutDescription,
+  path: "/about",
+});
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "About Us" },
+];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "About Us" },
+      <JsonLd
+        data={[
+          webPageJsonLd({
+            type: "AboutPage",
+            name: aboutTitle,
+            description: aboutDescription,
+            path: "/about",
+          }),
+          breadcrumbJsonLd(breadcrumbs, "/about"),
         ]}
+      />
+      <PageHero
+        breadcrumbs={breadcrumbs}
         eyebrow="About Us"
         title="An Engineering & Technology Group Built on Delivery"
         intro="An industrial EPC and turnkey engineering company headquartered in Lahore — delivering complete plants, systems, and services across Pakistan, the Middle East, Bangladesh, and Africa."

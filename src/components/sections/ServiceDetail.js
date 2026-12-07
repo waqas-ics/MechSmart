@@ -9,7 +9,7 @@ import {
   Zap,
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
-import { services } from "@/data/site";
+import { projects, services } from "@/data/site";
 import ScopeCard from "@/components/sections/ScopeCard";
 import Button from "@/components/ui/Button";
 
@@ -25,6 +25,9 @@ const icons = {
 export default function ServiceDetail({ service }) {
   const Icon = icons[service.icon] ?? Factory;
   const related = services.filter((s) => s.id !== service.id);
+  const relatedProjects = projects.items.filter((p) =>
+    service.relatedProjectSlugs?.includes(p.slug),
+  );
 
   return (
     <>
@@ -47,12 +50,33 @@ export default function ServiceDetail({ service }) {
                 {service.note}
               </p>
             ) : null}
-            <div className="mt-8">
+            {service.relatedIndustries?.length ? (
+              <div className="mt-6">
+                <p className="font-heading text-xs font-semibold tracking-wider text-charcoal/60 uppercase">
+                  Key Industries Served
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {service.relatedIndustries.map((sector) => (
+                    <Link
+                      key={sector}
+                      href="/industries"
+                      className="rounded-sm border border-neutral bg-surface px-3 py-1 font-heading text-xs font-semibold text-charcoal-deep transition-colors hover:border-gold hover:text-gold-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      {sector}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
                 href={`/contact?service=${encodeURIComponent(service.title)}`}
                 size="lg"
               >
-                Discuss This Service
+                Request a Quote for This Service
+              </Button>
+              <Button href="/services" variant="secondary" size="lg">
+                All Services
               </Button>
             </div>
           </Reveal>
@@ -65,6 +89,55 @@ export default function ServiceDetail({ service }) {
           </Reveal>
         </div>
       </section>
+
+      {relatedProjects.length ? (
+        <section className="border-t border-neutral bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+            <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="font-heading text-xl font-bold tracking-tight text-charcoal-deep">
+                Related Delivered Projects
+              </h2>
+              <Link
+                href="/projects"
+                className="group inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-charcoal-deep transition-colors hover:text-gold-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              >
+                View all projects
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </Reveal>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedProjects.map((project, index) => (
+                <Reveal as="li" key={project.slug} delay={index * 70}>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="ms-card-light group flex h-full flex-col rounded-sm border border-neutral bg-surface p-5 hover:border-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    <p className="font-heading text-xs font-semibold tracking-wider text-gold-text uppercase">
+                      {project.scope}
+                    </p>
+                    <span className="mt-2 font-heading text-base leading-snug font-semibold text-charcoal-deep">
+                      {project.title}
+                    </span>
+                    <span className="mt-1 text-xs font-medium text-charcoal/70">
+                      {project.client}
+                    </span>
+                    <span className="mt-3 inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-gold-text">
+                      View case study
+                      <ArrowRight
+                        className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-t border-neutral bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { Check, CheckCircle2, Copy } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { contact, contactPage, services } from "@/data/site";
+import { contact, contactPage, industries, services } from "@/data/site";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,9 +13,16 @@ const initialValues = {
   email: "",
   phone: "",
   country: "",
+  industry: "",
   service: "",
   message: "",
 };
+
+const industryOptions = [
+  { value: "", label: "Select your industry (optional)" },
+  ...industries.items.map((item) => ({ value: item.name, label: item.name })),
+  { value: "Other", label: "Other" },
+];
 
 const serviceOptions = [
   { value: "", label: "Select a service (optional)" },
@@ -61,19 +68,29 @@ function Field({ label, name, error, required, children }) {
   );
 }
 
-export default function ContactForm({ defaultService = "" }) {
+export default function ContactForm({
+  defaultService = "",
+  defaultIndustry = "",
+  defaultProject = "",
+}) {
   const [values, setValues] = useState(() => ({
     ...initialValues,
     service: serviceOptions.some((o) => o.value === defaultService)
       ? defaultService
       : "",
+    industry: industryOptions.some((o) => o.value === defaultIndustry)
+      ? defaultIndustry
+      : "",
   }));
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [lastBody, setLastBody] = useState("");
 
   function update(name, value) {
     setValues((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
+    setCopied(false);
   }
 
   function validate() {
@@ -87,30 +104,52 @@ export default function ContactForm({ defaultService = "" }) {
     return next;
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-
-    // TODO(email-provider): replace this mailto fallback with a fetch to
-    // /api/contact (or a provider like Resend/Formspree) once configured.
-    const subject = `Project Inquiry — ${values.service || "General"}`;
-    const body = [
+  function buildInquiryBody() {
+    return [
       `Name: ${values.name}`,
       `Company: ${values.company || "—"}`,
       `Email: ${values.email}`,
       `Phone: ${values.phone || "—"}`,
       `Country: ${values.country || "—"}`,
+      `Industry: ${values.industry || "—"}`,
       `Service of Interest: ${values.service || "—"}`,
+      ...(defaultProject ? [`Reference Project: ${defaultProject}`] : []),
       "",
       "Project Requirements:",
       values.message,
     ].join("\n");
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    const errorKeys = Object.keys(nextErrors);
+    if (errorKeys.length > 0) {
+      document.getElementById(errorKeys[0])?.focus();
+      return;
+    }
+
+    // TODO(email-provider): replace this mailto fallback with a fetch to
+    // /api/contact (or a provider like Resend/Formspree) once configured.
+    const subject = `Project Inquiry — ${values.service || defaultProject || "General"}`;
+    const body = buildInquiryBody();
     const mailto = `mailto:${contact.emails[1]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
+    setLastBody(body);
     setSubmitted(true);
+    setCopied(false);
     window.location.href = mailto;
+  }
+
+  async function copyInquiry() {
+    if (!lastBody || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(lastBody);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
@@ -126,6 +165,11 @@ export default function ContactForm({ defaultService = "" }) {
       >
         {contactPage.formHeading}
       </h2>
+      {defaultProject ? (
+        <p className="mt-2 text-xs font-medium text-gold-text">
+          Reference project: {defaultProject}
+        </p>
+      ) : null}
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <Field label="Full Name" name="name" error={errors.name} required>
@@ -192,21 +236,39 @@ export default function ContactForm({ defaultService = "" }) {
           />
         </Field>
 
-        <Field label="Service of Interest" name="service">
+        <Field label="Industry Sector" name="industry">
           <select
-            id="service"
-            name="service"
-            value={values.service}
-            onChange={(e) => update("service", e.target.value)}
+            id="industry"
+            name="industry"
+            value={values.industry}
+            onChange={(e) => update("industry", e.target.value)}
             className={getInputClass(false)}
           >
-            {serviceOptions.map((option) => (
+            {industryOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>
             ))}
           </select>
         </Field>
+
+        <div className="sm:col-span-2">
+          <Field label="Service of Interest" name="service">
+            <select
+              id="service"
+              name="service"
+              value={values.service}
+              onChange={(e) => update("service", e.target.value)}
+              className={getInputClass(false)}
+            >
+              {serviceOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
 
         <div className="sm:col-span-2">
           <Field
@@ -239,20 +301,42 @@ export default function ContactForm({ defaultService = "" }) {
       {submitted ? (
         <div
           role="status"
-          className="ms-feedback-in mt-4 flex items-start gap-2.5 rounded-sm border-l-2 border-gold bg-surface px-4 py-3 text-sm font-medium text-charcoal-deep"
+          aria-live="polite"
+          className="ms-feedback-in mt-4 rounded-sm border-l-2 border-gold bg-surface px-4 py-3 text-sm text-charcoal-deep"
         >
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold-text" aria-hidden="true" />
-          <p>
-            Opening your email client with the inquiry pre-filled. If nothing
-            happens, email us directly at{" "}
-            <a
-              href={`mailto:${contact.emails[1]}`}
-              className="text-gold-text underline underline-offset-2"
+          <div className="flex items-start gap-2.5 font-medium">
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold-text" aria-hidden="true" />
+            <p>
+              Opening your email client with the inquiry pre-filled. If no email
+              app opens, email us directly at{" "}
+              <a
+                href={`mailto:${contact.emails[1]}`}
+                className="text-gold-text underline underline-offset-2"
+              >
+                {contact.emails[1]}
+              </a>{" "}
+              or copy your inquiry below.
+            </p>
+          </div>
+          <div className="mt-3 pl-6">
+            <button
+              type="button"
+              onClick={copyInquiry}
+              className="inline-flex items-center gap-1.5 rounded-sm border border-neutral bg-white px-3 py-1.5 font-heading text-xs font-semibold text-charcoal-deep transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              {contact.emails[1]}
-            </a>
-            .
-          </p>
+              {copied ? (
+                <>
+                  <Check className="size-3.5 text-gold-text" aria-hidden="true" />
+                  Copied to clipboard
+                </>
+              ) : (
+                <>
+                  <Copy className="size-3.5 text-gold-text" aria-hidden="true" />
+                  Copy inquiry details
+                </>
+              )}
+            </button>
+          </div>
         </div>
       ) : null}
     </form>

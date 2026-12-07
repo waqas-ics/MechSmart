@@ -25,6 +25,7 @@ export default function Footer() {
               alt={company.legalName}
               width={915}
               height={697}
+              sizes="64px"
               className="h-12 w-auto object-contain"
             />
           </Link>
@@ -80,7 +81,9 @@ export default function Footer() {
                 <p className="font-heading font-medium text-white">
                   {contact.headOffice.label}
                 </p>
-                <p className="mt-1 leading-relaxed">{contact.headOffice.address}</p>
+                <address className="mt-1 leading-relaxed not-italic">
+                  {contact.headOffice.address}
+                </address>
               </div>
             </li>
             <li className="flex gap-3 py-3">
@@ -89,9 +92,9 @@ export default function Footer() {
                 <p className="font-heading font-medium text-white">
                   {contact.fabricationFacility.label}
                 </p>
-                <p className="mt-1 leading-relaxed">
+                <address className="mt-1 leading-relaxed not-italic">
                   {contact.fabricationFacility.address}
-                </p>
+                </address>
               </div>
             </li>
             <li className="flex gap-3 py-3">

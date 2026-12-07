@@ -29,14 +29,14 @@ export const footerLinks = [
   { href: "/contact", label: "Contact Us" },
 ];
 
-/** Service labels from the footer column. Destinations point to /services until individual pages exist. */
+/** Service links in the footer column pointing directly to each service detail route. */
 export const footerServices = [
-  { href: "/services", label: "Turnkey EPC Plants" },
-  { href: "/services", label: "Design Consultancy" },
-  { href: "/services", label: "Fabrication" },
-  { href: "/services", label: "HVAC & Utilities" },
-  { href: "/services", label: "Electrical & Automation" },
-  { href: "/services", label: "Parts Supply" },
+  { href: "/services/turnkey-plant-manufacturing", label: "Turnkey EPC Plants" },
+  { href: "/services/design-engineering-consultancy", label: "Design Consultancy" },
+  { href: "/services/fabrication-mechanical-works", label: "Fabrication" },
+  { href: "/services/hvac-utility-services", label: "HVAC & Utilities" },
+  { href: "/services/electrical-automation-services", label: "Electrical & Automation" },
+  { href: "/services/technical-parts-supply", label: "Parts Supply" },
 ];
 
 /**
@@ -118,6 +118,8 @@ export const services = [
     image: "/images/company/hero-industrial.jpg",
     icon: "Factory",
     title: "Turnkey Plant Manufacturing (EPC)",
+    metaDescription:
+      "Turnkey EPC process plants from process design and SS fabrication to installation, commissioning, and operator training.",
     excerpt:
       "Complete process plants delivered from concept to commissioning: design, fabrication, erection, startup, and handover.",
     tagline: "One plant. One partner. One point of responsibility.",
@@ -133,6 +135,12 @@ export const services = [
       "Documentation, training, and after-sales maintenance support",
     ],
     note: "Typical plants we deliver: plasticizer plants (DOP/DOTP/TOTM), milk powder and dairy plants, spray dryers and fluid bed dryers, ketchup and sauce plants, pasteurized egg plants, beverage and juice lines, and bakery/confectionery facilities.",
+    relatedProjectSlugs: [
+      "dop-dotp-plasticizer-plant",
+      "ketchup-plant",
+      "milk-powder-plant-fauji-foods",
+    ],
+    relatedIndustries: ["Food & Beverage", "Dairy", "Chemicals & Plasticizers"],
   },
   {
     id: "design-consultancy",
@@ -140,6 +148,8 @@ export const services = [
     image: "/images/company/about-blueprints.jpg",
     icon: "PenTool",
     title: "Design & Engineering Consultancy",
+    metaDescription:
+      "Plant layout, PFDs/P&IDs, machine sizing, fabrication drawings, heat transfer design, and debottlenecking studies.",
     excerpt:
       "Plant design, machine design, process engineering, and manufacturing drawings backed by real commissioning experience.",
     detail:
@@ -153,6 +163,12 @@ export const services = [
       "Feasibility studies and CAPEX estimation",
       "Plant revamp, retrofit, and debottlenecking studies",
     ],
+    relatedProjectSlugs: [
+      "dop-dotp-plasticizer-plant",
+      "dotp-plant-reliability-upgrade",
+      "milk-powder-plant-fauji-foods",
+    ],
+    relatedIndustries: ["Chemicals & Plasticizers", "Dairy", "Food & Beverage"],
   },
   {
     id: "fabrication",
@@ -160,6 +176,8 @@ export const services = [
     image: "/images/company/services-hero.jpg",
     icon: "Hammer",
     title: "Fabrication & Mechanical Works",
+    metaDescription:
+      "In-house fabrication of SS food-grade tanks, mixing vessels, heat exchangers, thermal oil heaters, piping, and steelwork.",
     excerpt:
       "Storage tanks, processing machinery, heat exchangers, thermal oil heaters, pipeline works, and structural fabrication.",
     detail:
@@ -174,6 +192,12 @@ export const services = [
       "Pipeline works and process piping (steam, hot water, chilled water, product lines)",
       "Structural steel fabrication and erection",
     ],
+    relatedProjectSlugs: [
+      "ketchup-plant",
+      "milk-powder-plant-fauji-foods",
+      "milk-powder-plant-energy-conversion",
+    ],
+    relatedIndustries: ["Food & Beverage", "Dairy", "Oil, Gas & Energy"],
   },
   {
     id: "hvac-utilities",
@@ -181,6 +205,8 @@ export const services = [
     image: "/images/company/who-we-are-factory.jpg",
     icon: "Wind",
     title: "HVAC & Utility Services",
+    metaDescription:
+      "Industrial HVAC, refrigeration, boilers, thermal oil, chilled water, and compressed air systems engineered and installed.",
     excerpt:
       "Air conditioning, refrigeration, ventilation systems, steam, hot water, chilled water, and compressed air — designed and installed.",
     detail:
@@ -195,6 +221,12 @@ export const services = [
       "Compressed air systems",
       "Utility room design, integration, and energy optimization",
     ],
+    relatedProjectSlugs: [
+      "milk-powder-plant-energy-conversion",
+      "pasteurized-egg-plant",
+      "chocolate-line-installation",
+    ],
+    relatedIndustries: ["Dairy", "Pharmaceuticals", "FMCG & Manufacturing"],
   },
   {
     id: "electrical-automation",
@@ -202,6 +234,8 @@ export const services = [
     image: "/images/company/control-room.jpg",
     icon: "Zap",
     title: "Electrical & Automation Services",
+    metaDescription:
+      "Electrical control panels, plant automation integration, PLC instrumentation specs, and industrial solar solutions.",
     excerpt:
       "Control panels, plant automation, instrumentation, and solar energy solutions for industrial facilities.",
     detail:
@@ -213,6 +247,11 @@ export const services = [
       "Instrumentation and functional descriptions for PLC programming",
       "Solar energy solutions for industrial facilities",
     ],
+    relatedIndustries: [
+      "Food & Beverage",
+      "Chemicals & Plasticizers",
+      "FMCG & Manufacturing",
+    ],
   },
   {
     id: "parts-supply",
@@ -220,6 +259,8 @@ export const services = [
     image: "/images/company/pipe-stack.jpg",
     icon: "Package",
     title: "Technical Parts Supply",
+    metaDescription:
+      "Specification-verified industrial valves, pumps, pressure/temperature gauges, and process equipment spare parts.",
     excerpt:
       "Valves, pumps, gauges, and machine parts sourced and supplied to keep your plant running.",
     detail:
@@ -231,6 +272,7 @@ export const services = [
       "Pressure and temperature gauges",
       "Machine parts and spares for process equipment",
     ],
+    relatedIndustries: ["FMCG & Manufacturing", "Food & Beverage", "Dairy"],
   },
 ];
 
@@ -263,63 +305,116 @@ export const projects = {
       slug: "dop-dotp-plasticizer-plant",
       image: "/images/company/industrial-pipes.jpg",
       client: "PAChem Global",
+      industry: "Chemicals & Plasticizers",
       scope: "Full turnkey — process design to production startup",
+      metaDescription:
+        "Turnkey DOP/DOTP plasticizer plant for PAChem Global: process design, fabrication, installation, and commissioning.",
       summary:
         "Complete greenfield plasticizer plant delivered end-to-end: process design, equipment fabrication, installation, commissioning, and stable production of DOP/DOTP plasticizers.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "design-engineering-consultancy",
+        "fabrication-mechanical-works",
+      ],
     },
     {
       title: "DOTP Plant Reliability Upgrade",
       slug: "dotp-plant-reliability-upgrade",
       image: "/images/company/services-hero.jpg",
       client: "Quality Flavors (Pvt.) Ltd.",
+      industry: "Chemicals & Plasticizers",
       scope: "Process & mechanical modifications",
+      metaDescription:
+        "Process and mechanical upgrades for Quality Flavors' operating DOTP plant to improve reliability and throughput.",
       summary:
         "Targeted process and mechanical upgrades to an operating DOTP plant to enhance reliability, throughput, and product consistency — executed without extended shutdowns.",
+      relatedServiceSlugs: [
+        "design-engineering-consultancy",
+        "fabrication-mechanical-works",
+      ],
     },
     {
       title: "Milk Powder Plant Energy Conversion",
       slug: "milk-powder-plant-energy-conversion",
       image: "/images/company/who-we-are-factory.jpg",
       client: "Malmo Foods (Pvt.) Ltd.",
+      industry: "Dairy",
       scope: "Steam-to-thermal-oil conversion & evaporator efficiency improvement",
+      metaDescription:
+        "Steam-to-thermal-oil heating conversion and evaporator upgrade for Malmo Foods' milk powder plant.",
       summary:
         "Converted the plant's heating system from steam to thermal oil and upgraded evaporator performance, reducing energy cost per ton of powder and improving process stability.",
+      relatedServiceSlugs: [
+        "hvac-utility-services",
+        "fabrication-mechanical-works",
+        "design-engineering-consultancy",
+      ],
     },
     {
       title: "Ketchup Plant",
       slug: "ketchup-plant",
       image: "/images/company/about-engineering.jpg",
       client: "Shangrila Foods",
+      industry: "Food & Beverage",
       scope: "Full turnkey execution",
+      metaDescription:
+        "Turnkey ketchup processing plant for Shangrila Foods: process lines, SS vessels, utilities, and commissioning.",
       summary:
         "Complete ketchup processing plant delivered by our engineering team: process lines, SS tanks and vessels, utilities integration, installation, and commissioning through to stable production.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "fabrication-mechanical-works",
+        "hvac-utility-services",
+      ],
     },
     {
       title: "Milk Powder Plant",
       slug: "milk-powder-plant-fauji-foods",
       image: "/images/company/about-blueprints.jpg",
       client: "Fauji Foods",
+      industry: "Dairy",
       scope: "Design, manufacturing, installation & commissioning",
+      metaDescription:
+        "Milk powder plant project for Fauji Foods covering design, equipment manufacturing, installation, and commissioning.",
       summary:
         "Powder plant project covering design, equipment manufacturing, site installation, and commissioning — including powder handling and utilities integration.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "design-engineering-consultancy",
+        "fabrication-mechanical-works",
+      ],
     },
     {
       title: "Pasteurized Egg Plant",
       slug: "pasteurized-egg-plant",
       image: "/images/company/hero-industrial.jpg",
       client: "Batkhat / Frisian",
+      industry: "Food & Beverage",
       scope: "Process plant installation & commissioning",
+      metaDescription:
+        "Pasteurized egg processing plant installation and commissioning including reception, pasteurization, CIP, and utilities.",
       summary:
         "Pasteurized egg processing plant including reception, pasteurization, CIP, and utilities — delivered by our engineering team from installation through commissioning.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "hvac-utility-services",
+      ],
     },
     {
       title: "Chocolate Line Installation",
       slug: "chocolate-line-installation",
       image: "/images/company/pipe-stack.jpg",
       client: "English Biscuit Manufacturers (EBM), Hattar",
+      industry: "Food & Beverage",
       scope: "Line installation & plant integration",
+      metaDescription:
+        "Chocolate production line mechanical erection, utilities tie-ins, and integration at EBM Hattar.",
       summary:
         "Installation and integration of a chocolate production line into an operating biscuit plant — mechanical erection, utilities tie-ins, and coordination with ongoing production.",
+      relatedServiceSlugs: [
+        "fabrication-mechanical-works",
+        "hvac-utility-services",
+      ],
     },
   ],
   cta: { href: "/projects", label: "View All Projects" },
@@ -335,26 +430,50 @@ export const industries = {
     {
       name: "Food & Beverage",
       text: "Ketchup and sauce plants, chocolate lines, juice and beverage lines, bakery and confectionery plants, fryer lines, and pasteurized egg processing.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "fabrication-mechanical-works",
+      ],
     },
     {
       name: "Dairy",
       text: "Milk reception, pasteurization, flavored milk, evaporators, spray dryers, milk powder plants, cheese plants, and CIP systems.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "hvac-utility-services",
+      ],
     },
     {
       name: "Chemicals & Plasticizers",
       text: "Complete DOP, DOTP, and TOTM plants; esterification process equipment; plant revamps and debottlenecking.",
+      relatedServiceSlugs: [
+        "turnkey-plant-manufacturing",
+        "design-engineering-consultancy",
+      ],
     },
     {
       name: "Pharmaceuticals",
       text: "Clean utilities, HVAC, purified water systems support, and process equipment fabrication.",
+      relatedServiceSlugs: [
+        "hvac-utility-services",
+        "fabrication-mechanical-works",
+      ],
     },
     {
       name: "FMCG & Manufacturing",
       text: "Production line installation, plant utilities, preventive maintenance programs, and energy efficiency projects.",
+      relatedServiceSlugs: [
+        "electrical-automation-services",
+        "technical-parts-supply",
+      ],
     },
     {
       name: "Oil, Gas & Energy",
       text: "Storage tanks, structural fabrication, piping works, and thermal systems.",
+      relatedServiceSlugs: [
+        "fabrication-mechanical-works",
+        "hvac-utility-services",
+      ],
     },
   ],
   cta: { href: "/industries", label: "Explore Industries" },

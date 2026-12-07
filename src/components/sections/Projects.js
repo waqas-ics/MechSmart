@@ -7,17 +7,29 @@ export default function Projects() {
   return (
     <section className="bg-charcoal text-white" aria-labelledby="projects-heading">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <Reveal className="max-w-2xl">
-          <p className="font-heading text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-            {projects.subheading}
-          </p>
-          <h2
-            id="projects-heading"
-            className="mt-3 font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-heading text-sm font-semibold tracking-[0.2em] text-gold uppercase">
+              {projects.subheading}
+            </p>
+            <h2
+              id="projects-heading"
+              className="mt-3 font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+            >
+              {projects.heading}
+            </h2>
+            <p className="mt-4 text-base text-white/75">{projects.intro}</p>
+          </div>
+          <Link
+            href={projects.cta.href}
+            className="group inline-flex items-center gap-2 font-heading text-sm font-semibold text-gold transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            {projects.heading}
-          </h2>
-          <p className="mt-4 text-base text-white/75">{projects.intro}</p>
+            {projects.cta.label}
+            <ArrowRight
+              className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
         </Reveal>
 
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

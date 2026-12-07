@@ -1,13 +1,21 @@
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
-import { projects } from "@/data/site";
+import { projects, services } from "@/data/site";
 import Button from "@/components/ui/Button";
 
 export default function ProjectDetail({ project }) {
   const related = projects.items
     .filter((p) => p.slug !== project.slug)
     .slice(0, 3);
+  const appliedServices = services.filter((s) =>
+    project.relatedServiceSlugs?.includes(s.slug),
+  );
+  const contactParams = new URLSearchParams({
+    project: project.title,
+    ...(project.industry ? { industry: project.industry } : {}),
+    ...(appliedServices[0] ? { service: appliedServices[0].title } : {}),
+  }).toString();
 
   return (
     <>
@@ -24,9 +32,30 @@ export default function ProjectDetail({ project }) {
             <p className="mt-4 text-base leading-relaxed text-charcoal/80 sm:text-lg">
               {project.summary}
             </p>
-            <div className="mt-8">
-              <Button href="/contact" size="lg">
+            {appliedServices.length ? (
+              <div className="mt-6">
+                <p className="font-heading text-xs font-semibold tracking-wider text-charcoal/60 uppercase">
+                  Engineering Disciplines Involved
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {appliedServices.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      href={`/services/${svc.slug}`}
+                      className="rounded-sm border border-neutral bg-surface px-3 py-1.5 font-heading text-xs font-semibold text-charcoal-deep transition-colors hover:border-gold hover:text-gold-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      {svc.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button href={`/contact?${contactParams}`} size="lg">
                 Discuss a Similar Project
+              </Button>
+              <Button href="/projects" variant="secondary" size="lg">
+                All Projects
               </Button>
             </div>
           </Reveal>
@@ -57,6 +86,21 @@ export default function ProjectDetail({ project }) {
                   {project.client}
                 </dd>
               </div>
+              {project.industry ? (
+                <div>
+                  <dt className="font-heading text-xs font-semibold tracking-wider text-charcoal/55 uppercase">
+                    Sector
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-charcoal-deep">
+                    <Link
+                      href="/industries"
+                      className="underline decoration-neutral underline-offset-4 transition-colors hover:text-gold-text hover:decoration-gold"
+                    >
+                      {project.industry}
+                    </Link>
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="font-heading text-xs font-semibold tracking-wider text-charcoal/55 uppercase">
                   Scope of Work
@@ -72,10 +116,20 @@ export default function ProjectDetail({ project }) {
 
       <section className="border-t border-neutral bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <Reveal>
+          <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="font-heading text-xl font-bold tracking-tight text-charcoal-deep">
               Related Projects
             </h2>
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-charcoal-deep transition-colors hover:text-gold-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              View all projects
+              <ArrowRight
+                className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
           </Reveal>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
             {related.map((item, index) => (
