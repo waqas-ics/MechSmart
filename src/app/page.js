@@ -11,7 +11,8 @@ import ClientSectors from "@/components/sections/ClientSectors";
 import QuoteCta from "@/components/sections/QuoteCta";
 import { buildMetadata, webPageJsonLd } from "@/lib/seo";
 
-const homeTitle = "Turnkey Industrial Plant Manufacturer in Pakistan | MechSmart";
+const homeTitle =
+  "EPC & Turnkey Industrial Plant Manufacturer in Pakistan | MechSmart";
 const homeDescription =
   "EPC & turnkey process plants for food, dairy, chemical & plasticizer industries. Design, fabrication, installation & commissioning. Get a quote.";
 

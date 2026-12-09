@@ -31,11 +31,20 @@ export const footerLinks = [
 
 /** Service links in the footer column pointing directly to each service detail route. */
 export const footerServices = [
-  { href: "/services/turnkey-plant-manufacturing", label: "Turnkey EPC Plants" },
-  { href: "/services/design-engineering-consultancy", label: "Design Consultancy" },
+  {
+    href: "/services/turnkey-plant-manufacturing",
+    label: "Turnkey EPC Plants",
+  },
+  {
+    href: "/services/design-engineering-consultancy",
+    label: "Design Consultancy",
+  },
   { href: "/services/fabrication-mechanical-works", label: "Fabrication" },
   { href: "/services/hvac-utility-services", label: "HVAC & Utilities" },
-  { href: "/services/electrical-automation-services", label: "Electrical & Automation" },
+  {
+    href: "/services/electrical-automation-services",
+    label: "Electrical & Automation",
+  },
   { href: "/services/technical-parts-supply", label: "Parts Supply" },
 ];
 
@@ -311,6 +320,14 @@ export const projects = {
         "Turnkey DOP/DOTP plasticizer plant for PAChem Global: process design, fabrication, installation, and commissioning.",
       summary:
         "Complete greenfield plasticizer plant delivered end-to-end: process design, equipment fabrication, installation, commissioning, and stable production of DOP/DOTP plasticizers.",
+      scopeItems: [
+        "Process design",
+        "Equipment fabrication",
+        "Installation",
+        "Commissioning",
+        "Stable production of DOP/DOTP plasticizers",
+        "Single-point EPC responsibility from first drawing to first drum",
+      ],
       relatedServiceSlugs: [
         "turnkey-plant-manufacturing",
         "design-engineering-consultancy",
@@ -328,6 +345,14 @@ export const projects = {
         "Process and mechanical upgrades for Quality Flavors' operating DOTP plant to improve reliability and throughput.",
       summary:
         "Targeted process and mechanical upgrades to an operating DOTP plant to enhance reliability, throughput, and product consistency — executed without extended shutdowns.",
+      scopeItems: [
+        "Process modifications",
+        "Mechanical modifications",
+        "Improved plant reliability",
+        "Improved throughput",
+        "Improved product consistency",
+        "Execution without extended shutdowns",
+      ],
       relatedServiceSlugs: [
         "design-engineering-consultancy",
         "fabrication-mechanical-works",
@@ -339,11 +364,18 @@ export const projects = {
       image: "/images/company/who-we-are-factory.jpg",
       client: "Malmo Foods (Pvt.) Ltd.",
       industry: "Dairy",
-      scope: "Steam-to-thermal-oil conversion & evaporator efficiency improvement",
+      scope:
+        "Steam-to-thermal-oil conversion & evaporator efficiency improvement",
       metaDescription:
         "Steam-to-thermal-oil heating conversion and evaporator upgrade for Malmo Foods' milk powder plant.",
       summary:
         "Converted the plant's heating system from steam to thermal oil and upgraded evaporator performance, reducing energy cost per ton of powder and improving process stability.",
+      scopeItems: [
+        "Steam-to-thermal-oil heating conversion",
+        "Evaporator performance upgrade",
+        "Reduced energy cost per ton of powder",
+        "Improved process stability",
+      ],
       relatedServiceSlugs: [
         "hvac-utility-services",
         "fabrication-mechanical-works",
@@ -361,6 +393,13 @@ export const projects = {
         "Turnkey ketchup processing plant for Shangrila Foods: process lines, SS vessels, utilities, and commissioning.",
       summary:
         "Complete ketchup processing plant delivered by our engineering team: process lines, SS tanks and vessels, utilities integration, installation, and commissioning through to stable production.",
+      scopeItems: [
+        "Process lines",
+        "Stainless steel tanks and vessels",
+        "Utilities integration",
+        "Installation",
+        "Commissioning through to stable production",
+      ],
       relatedServiceSlugs: [
         "turnkey-plant-manufacturing",
         "fabrication-mechanical-works",
@@ -378,6 +417,14 @@ export const projects = {
         "Milk powder plant project for Fauji Foods covering design, equipment manufacturing, installation, and commissioning.",
       summary:
         "Powder plant project covering design, equipment manufacturing, site installation, and commissioning — including powder handling and utilities integration.",
+      scopeItems: [
+        "Design",
+        "Equipment manufacturing",
+        "Site installation",
+        "Commissioning",
+        "Powder handling",
+        "Utilities integration",
+      ],
       relatedServiceSlugs: [
         "turnkey-plant-manufacturing",
         "design-engineering-consultancy",
@@ -395,6 +442,14 @@ export const projects = {
         "Pasteurized egg processing plant installation and commissioning including reception, pasteurization, CIP, and utilities.",
       summary:
         "Pasteurized egg processing plant including reception, pasteurization, CIP, and utilities — delivered by our engineering team from installation through commissioning.",
+      scopeItems: [
+        "Reception",
+        "Pasteurization",
+        "CIP",
+        "Utilities",
+        "Installation",
+        "Commissioning",
+      ],
       relatedServiceSlugs: [
         "turnkey-plant-manufacturing",
         "hvac-utility-services",
@@ -411,6 +466,12 @@ export const projects = {
         "Chocolate production line mechanical erection, utilities tie-ins, and integration at EBM Hattar.",
       summary:
         "Installation and integration of a chocolate production line into an operating biscuit plant — mechanical erection, utilities tie-ins, and coordination with ongoing production.",
+      scopeItems: [
+        "Mechanical erection",
+        "Utilities tie-ins",
+        "Integration into an operating biscuit plant",
+        "Coordination with ongoing production",
+      ],
       relatedServiceSlugs: [
         "fabrication-mechanical-works",
         "hvac-utility-services",
@@ -537,10 +598,22 @@ export const about = {
   },
   valuesHeading: "Our Values",
   values: [
-    { title: "Ownership", text: "We take responsibility for outcomes, not just tasks." },
-    { title: "Engineering Integrity", text: "We design what works, not just what sells." },
-    { title: "Transparency", text: "Clear scopes, honest schedules, controlled budgets." },
-    { title: "Long-Term Partnership", text: "Our job doesn't end at handover; it starts there." },
+    {
+      title: "Ownership",
+      text: "We take responsibility for outcomes, not just tasks.",
+    },
+    {
+      title: "Engineering Integrity",
+      text: "We design what works, not just what sells.",
+    },
+    {
+      title: "Transparency",
+      text: "Clear scopes, honest schedules, controlled budgets.",
+    },
+    {
+      title: "Long-Term Partnership",
+      text: "Our job doesn't end at handover; it starts there.",
+    },
   ],
   cta: { href: "/contact", label: "Contact Us" },
 };
@@ -559,11 +632,13 @@ export const contactPage = {
 export const contact = {
   headOffice: {
     label: "Head Office",
-    address: "Chungi Amir Sidhu, DHA Road, Main Street Chandrai, Lahore, Pakistan",
+    address:
+      "Chungi Amir Sidhu, DHA Road, Main Street Chandrai, Lahore, Pakistan",
   },
   fabricationFacility: {
     label: "Fabrication Facility",
-    address: "Plot# A-104, Mian Industrial Road, Industrial Estate, Peshawar, Pakistan",
+    address:
+      "Plot# A-104, Mian Industrial Road, Industrial Estate, Peshawar, Pakistan",
   },
   phone: "+92 321 9193748",
   phoneHref: "tel:+923219193748",
@@ -571,4 +646,37 @@ export const contact = {
   hours: "Monday – Saturday, 9:00 AM – 6:00 PM (PKT)",
 };
 
-export const copyright = "© 2026 MechSmart Engineering (Pvt.) Limited. All Rights Reserved.";
+/** Section 3 FAQ — services page */
+export const servicesFaq = {
+  heading: "Common Questions",
+  items: [
+    {
+      question: "What does EPC turnkey delivery mean?",
+      answer:
+        "MechSmart takes single-point responsibility for your project — from process design and engineering consultancy through equipment fabrication, site installation, utilities integration, automation, and commissioning to stable production. You deal with one engineering partner instead of coordinating multiple contractors.",
+    },
+    {
+      question: "Which industries does MechSmart serve?",
+      answer:
+        "Food & Beverage, Dairy, Chemicals & Plasticizers, Pharmaceuticals, FMCG & Manufacturing, and Oil, Gas & Energy.",
+    },
+    {
+      question: "Do you work outside Pakistan?",
+      answer:
+        "Yes. In addition to projects across Pakistan, MechSmart has delivered work in the Middle East, Bangladesh, and Africa.",
+    },
+    {
+      question: "Where are your facilities located?",
+      answer:
+        "Our head office is in Lahore and our fabrication facility is in Peshawar, Pakistan. Engineering and project management are coordinated from the head office while fabrication, erection, and site works are executed from the facility.",
+    },
+    {
+      question: "What does a typical project process look like?",
+      answer:
+        "Every engagement follows the same lifecycle: feasibility and process design, detailed engineering and equipment selection, fabrication and supply, site installation and utilities tie-ins, then commissioning through to stable production — with after-sales support available for existing plants.",
+    },
+  ],
+};
+
+export const copyright =
+  "© 2026 MechSmart Engineering (Pvt.) Limited. All Rights Reserved.";

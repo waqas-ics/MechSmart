@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Building2 } from "lucide-react";
+import { ArrowRight, Building2, Check } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import { projects, services } from "@/data/site";
 import Button from "@/components/ui/Button";
@@ -48,6 +48,27 @@ export default function ProjectDetail({ project }) {
                     </Link>
                   ))}
                 </div>
+              </div>
+            ) : null}
+            {project.scopeItems?.length ? (
+              <div className="mt-8">
+                <h2 className="font-heading text-sm font-semibold tracking-wider text-charcoal/60 uppercase">
+                  Scope of Delivery
+                </h2>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {project.scopeItems.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-charcoal/80"
+                    >
+                      <Check
+                        className="mt-0.5 size-4 shrink-0 text-gold-text"
+                        aria-hidden="true"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : null}
             <div className="mt-8 flex flex-wrap items-center gap-3">

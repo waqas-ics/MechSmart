@@ -77,6 +77,7 @@ export function organizationJsonLd() {
       "@type": "ImageObject",
       url: `${SITE_URL}/images/brand/mechsmart-logo.png`,
     },
+    sameAs: ["https://www.linkedin.com/company/mechsolengineering/"],
     description: company.footerAbout,
     telephone: contact.phone,
     email: contact.emails[1],
@@ -252,5 +253,20 @@ export function webPageJsonLd({ type = "WebPage", name, description, path }) {
       "@id": `${SITE_URL}/#organization`,
     },
     inLanguage: "en",
+  };
+}
+
+export function faqJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
