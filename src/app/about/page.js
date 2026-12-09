@@ -2,6 +2,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import PageHero from "@/components/sections/PageHero";
 import AboutIntro from "@/components/sections/AboutIntro";
 import AboutExperience from "@/components/sections/AboutExperience";
+import AboutLeadership from "@/components/sections/AboutLeadership";
 import AboutPrinciples from "@/components/sections/AboutPrinciples";
 import QuoteCta from "@/components/sections/QuoteCta";
 import { breadcrumbJsonLd, buildMetadata, webPageJsonLd } from "@/lib/seo";
@@ -44,6 +45,7 @@ export default function AboutPage() {
       />
       <AboutIntro />
       <AboutExperience />
+      <AboutLeadership />
       <AboutPrinciples />
       <QuoteCta />
     </>

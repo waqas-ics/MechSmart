@@ -172,6 +172,7 @@ export const services = [
       "Feasibility studies and CAPEX estimation",
       "Plant revamp, retrofit, and debottlenecking studies",
     ],
+    note: "Beyond new plants, we specialize in making existing plants perform — energy conversions (steam to thermal oil), evaporator efficiency upgrades, debottlenecking, preventive maintenance programs, and reliability improvements that have reduced clients' maintenance costs by up to 30%.",
     relatedProjectSlugs: [
       "dop-dotp-plasticizer-plant",
       "dotp-plant-reliability-upgrade",
@@ -200,7 +201,10 @@ export const services = [
       "Processing machinery and custom equipment",
       "Pipeline works and process piping (steam, hot water, chilled water, product lines)",
       "Structural steel fabrication and erection",
+      "CIP systems — tanks, skids, and dosing",
+      "Spray dryers and continuous fluid bed dryers",
     ],
+    note: "Fabrication to approved drawings in carbon steel and food-grade SS 304/316L, with material traceability, weld quality inspection, hydrostatic testing, and hygienic finishes. Our team has designed and built spray dryers, corn dryers, silage packing machines, and complete DOP/DOTP process equipment now running in commercial production.",
     relatedProjectSlugs: [
       "ketchup-plant",
       "milk-powder-plant-fauji-foods",
@@ -615,6 +619,26 @@ export const about = {
       text: "Our job doesn't end at handover; it starts there.",
     },
   ],
+  stats: [
+    { value: "9+", label: "Years of Engineering Experience" },
+    { value: "40+", label: "Projects Delivered" },
+    { value: "12+", label: "Turnkey Plants Commissioned" },
+    { value: "8+", label: "Industries Served" },
+  ],
+  leadershipHeading: "Engineering Leadership You Can Rely On",
+  founder: {
+    name: "Engr. Hassan Sher",
+    role: "Founder & Chief Executive",
+    credentials: "BEng Mechanical Engineering — UET Lahore",
+    bio: "A mechanical engineering graduate of UET Lahore with nearly a decade of experience across FMCG, dairy, chemical, and plasticizer manufacturing, Hassan has led EPC and turnkey projects from first design sketch through commissioning and stable production. His career spans plant maintenance leadership, capital project engineering, and full turnkey delivery — including complete DOP/DOTP/TOTM plants, spray dryers and fluid bed dryers, milk powder plants, and food processing lines for some of Pakistan's leading manufacturers.",
+    expertise: [
+      "EPC / turnkey project management across food, dairy & chemical sectors",
+      "DOP / DOTP / TOTM plant design & commissioning",
+      "Dairy & powder processing — evaporators, spray dryers, CIP",
+      "HVACR & utilities — steam, thermal oil, chilled water, compressed air",
+      "Preventive maintenance & plant reliability programs",
+    ],
+  },
   cta: { href: "/contact", label: "Contact Us" },
 };
 
@@ -638,7 +662,7 @@ export const contact = {
   fabricationFacility: {
     label: "Fabrication Facility",
     address:
-      "Plot# A-104, Mian Industrial Road, Industrial Estate, Peshawar, Pakistan",
+      "Chungi Amir Sidhu, DHA Road, Main Street Chandrai, Lahore, Pakistan",
   },
   phone: "+92 321 9193748",
   phoneHref: "tel:+923219193748",
@@ -668,7 +692,7 @@ export const servicesFaq = {
     {
       question: "Where are your facilities located?",
       answer:
-        "Our head office is in Lahore and our fabrication facility is in Peshawar, Pakistan. Engineering and project management are coordinated from the head office while fabrication, erection, and site works are executed from the facility.",
+        "Our head office and fabrication facility are both located in Lahore, Pakistan. Engineering, fabrication, erection, and site works are coordinated from the same facility.",
     },
     {
       question: "What does a typical project process look like?",

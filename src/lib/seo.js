@@ -93,8 +93,8 @@ export function organizationJsonLd() {
       {
         "@type": "PostalAddress",
         name: contact.fabricationFacility.label,
-        streetAddress: "Plot# A-104, Mian Industrial Road, Industrial Estate",
-        addressLocality: "Peshawar",
+        streetAddress: "Chungi Amir Sidhu, DHA Road, Main Street Chandrai",
+        addressLocality: "Lahore",
         addressCountry: "PK",
       },
     ],
@@ -115,6 +115,8 @@ export function organizationJsonLd() {
       "DOP/DOTP/TOTM Plasticizer Plants",
       "Dairy & Milk Powder Plants",
       "Food & Beverage Processing Lines",
+      "Spray Dryers & Fluid Bed Dryers",
+      "CIP Systems",
     ],
   };
 }

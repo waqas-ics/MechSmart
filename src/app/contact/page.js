@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, buildMetadata, webPageJsonLd } from "@/lib/seo";
 
 const contactTitle = "Contact MechSmart Engineering | Get a Project Quote";
 const contactDescription =
-  "Talk to our engineers about your plant project. Lahore & Peshawar, Pakistan. Call +92 321 9193748 or request a customized proposal.";
+  "Talk to our engineers about your plant project. Lahore, Pakistan. Call +92 321 9193748 or request a customized proposal.";
 
 export const metadata = buildMetadata({
   absoluteTitle: contactTitle,
